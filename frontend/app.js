@@ -7,7 +7,6 @@ const video = document.querySelector("#video");
 const snapshot = document.querySelector("#snapshot");
 const photoInput = document.querySelector("#photo-input");
 const photoButton = document.querySelector("#photo-button");
-const installButton = document.querySelector("#install-button");
 const canvas = document.querySelector("#overlay");
 const context = canvas.getContext("2d");
 const statusText = document.querySelector("#status");
@@ -329,28 +328,6 @@ snapshot.addEventListener("load", resizeOverlay);
     console.warn("Service worker registration failed:", error);
   }
 })();
-
-const standaloneMode = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
-let installPrompt = null;
-installButton.hidden = true;
-if (!standaloneMode) {
-  window.addEventListener("beforeinstallprompt", (event) => {
-    event.preventDefault();
-    installPrompt = event;
-    installButton.hidden = false;
-  });
-  installButton.addEventListener("click", async () => {
-    if (!installPrompt) return;
-    installPrompt.prompt();
-    await installPrompt.userChoice;
-    installPrompt = null;
-    installButton.hidden = true;
-  });
-  window.addEventListener("appinstalled", () => {
-    installPrompt = null;
-    installButton.hidden = true;
-  });
-}
 
 function csvCell(value) {
   const textValue = String(value ?? "");

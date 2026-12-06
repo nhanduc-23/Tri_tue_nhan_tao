@@ -41,7 +41,6 @@
   <button id="start">Bắt đầu camera</button>
   <button id="stop" disabled>Dừng camera</button>
   <button id="photo-button">Chụp 1 ảnh</button>
-  <button id="install-button" hidden>Cài ứng dụng</button>
   <input id="photo-input" type="file" accept="image/*" capture="environment" hidden>
   <p id="status" role="status">Sẵn sàng.</p>
   <p id="server-status" role="status" aria-live="polite">Đang kết nối máy chủ…</p>
@@ -64,6 +63,38 @@
   <h2>Phân loại và hướng dẫn</h2>
   <ul id="instructions"><li>Chưa có vật thể được phát hiện.</li></ul>
   <script src="app.js"></script>
+  <script>
+    (() => {
+      const nativeFetch = window.fetch.bind(window);
+      const guide = document.createElement("section");
+      guide.id = "waste-group-guide";
+      guide.setAttribute("aria-live", "polite");
+      guide.innerHTML = '<h3>Nhóm rác</h3><ul></ul><small>Màu thùng mang tính minh họa, vui lòng theo quy định của địa phương</small>';
+      const instructions = document.querySelector("#instructions");
+      const host = instructions?.parentElement || document.querySelector("main") || document.body;
+      host.append(guide);
+      const list = guide.querySelector("ul");
+
+      window.fetch = async (...args) => {
+        const response = await nativeFetch(...args);
+        const requestUrl = typeof args[0] === "string" ? args[0] : args[0]?.url || "";
+        if (requestUrl.includes("/detect") && response.ok) {
+          response.clone().json().then((data) => {
+            list.replaceChildren();
+            for (const detection of data.detections || []) {
+              const row = document.createElement("li");
+              const name = detection.class_vi || detection.class || "Rác chưa xác định";
+              const group = detection.group_label_vi || "Chưa có thông tin nhóm";
+              const color = detection.bin_color || "Chưa xác định";
+              row.textContent = `${name} — ${group} (màu thùng: ${color})`;
+              list.append(row);
+            }
+          }).catch(() => {});
+        }
+        return response;
+      };
+    })();
+  </script>
 </body>
 </html>
 

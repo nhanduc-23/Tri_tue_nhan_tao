@@ -33,11 +33,9 @@ Tạo các icon PNG được manifest tham chiếu bằng Pillow (đã có trong
 backend/.venv/Scripts/python.exe backend/tools/make_icons.py
 ```
 
-Trên Chrome Android, mở ứng dụng qua HTTPS, chờ nút **Cài ứng dụng** nếu Chrome phát sự kiện cài đặt; hoặc mở menu Chrome (⋮) và chọn **Cài đặt ứng dụng** / **Thêm vào màn hình chính**.
+Link HTTPS tạm của tunnel thường đổi sau mỗi lần chạy; chỉ dùng tunnel cho demo hoặc chụp ảnh báo cáo.
 
-Link HTTPS tạm của tunnel thường đổi sau mỗi lần chạy. PWA đã cài bằng link cũ sẽ không còn truy cập được khi link đổi; chỉ dùng PWA tunnel cho demo hoặc chụp ảnh báo cáo.
-
-Service worker dùng cache `waste-static-v1`; khi sửa `sw.js`, hãy tăng số phiên bản trong `CACHE_NAME` để thiết bị cài ứng dụng nhận cache mới. Các request `/detect` và `/health` luôn đi tới server, không cache.
+Service worker dùng cache `waste-static-v2`; khi sửa `sw.js`, hãy tăng số phiên bản trong `CACHE_NAME` để các thiết bị nhận cache mới. Các request `/detect` và `/health` luôn đi tới server, không cache.
 
 ## Theo dõi phiên và xuất dữ liệu
 

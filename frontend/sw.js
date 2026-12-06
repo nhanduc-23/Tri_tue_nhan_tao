@@ -1,4 +1,4 @@
-const CACHE_NAME = "waste-static-v1";
+const CACHE_NAME = "waste-static-v2";
 const STATIC_PATHS = new Set([
   "/",
   "/index.html",
