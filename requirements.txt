@@ -1,7 +1,13 @@
-﻿fastapi
+fastapi
 uvicorn[standard]
 python-multipart
 pillow
 numpy
 onnxruntime
 opencv-python-headless
+
+# --- Thư viện tùy chọn (chỉ cần cài thêm nếu xuất lại ONNX từ best.pt hoặc chạy test_camera.py) ---
+# ultralytics
+# onnx
+# onnxslim
+# opencv-python
