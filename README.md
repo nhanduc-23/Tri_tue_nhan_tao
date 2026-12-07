@@ -4,7 +4,7 @@ Hệ thống AI hỗ trợ nhận diện và hướng dẫn phân loại rác th
 
 * **Nhóm thực hiện:** Nguyễn Nhân Đức (24021091), Hà Sơn Tùng (24021215), Nguyễn Cao Bảo Long (24020206), Nguyễn Huy Trọng (24020332), Bùi Thái Sơn (24021195)
 * **Giảng viên hướng dẫn:** Nguyễn Lưu Tú
-* **Video Demo vận hành thực tế:** `[Dán link YouTube / Google Drive video demo tại đây]`
+* **Video Demo vận hành thực tế:** `https://drive.google.com/drive/folders/1tcihsHyrOOuRY_3o6mu9Mtpl1pwVsjH5?usp=sharing`
 
 ---
 
